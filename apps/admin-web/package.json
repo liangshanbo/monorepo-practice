@@ -1,0 +1,9 @@
+{
+  "name": "@enterprise/admin-web",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@enterprise/shared-utils": "workspace:*",
+    "@enterprise/shared-types": "workspace:*"
+  }
+}

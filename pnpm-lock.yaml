@@ -1,0 +1,35 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .: {}
+
+  apps/admin-web:
+    dependencies:
+      '@enterprise/shared-types':
+        specifier: workspace:*
+        version: link:../../packages/shared-types
+      '@enterprise/shared-utils':
+        specifier: workspace:*
+        version: link:../../packages/shared-utils
+
+  apps/user-web:
+    dependencies:
+      '@enterprise/shared-types':
+        specifier: workspace:*
+        version: link:../../packages/shared-types
+      '@enterprise/shared-utils':
+        specifier: workspace:*
+        version: link:../../packages/shared-utils
+
+  packages/api-client: {}
+
+  packages/shared-types: {}
+
+  packages/shared-utils: {}
+
+  packages/ui-components: {}
