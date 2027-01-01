@@ -1,5 +1,12 @@
 # @enterprise/admin-web
 
+## 1.0.3
+
+### Patch Changes
+
+- Updated dependencies
+  - @enterprise/shared-utils@1.4.0
+
 ## 1.0.2
 
 ### Patch Changes

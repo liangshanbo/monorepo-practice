@@ -1,5 +1,11 @@
 # @enterprise/shared-utils
 
+## 1.4.0
+
+### Minor Changes
+
+- Test linked version group behavior
+
 ## 1.3.0
 
 ### Minor Changes

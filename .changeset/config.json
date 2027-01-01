@@ -6,17 +6,9 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "ignore": [],
-  "fixed": [
-    [
-      "@enterprise/shared-utils",
-      "@enterprise/ui-components"
-    ]
-  ],
+  "fixed": [],
   "linked": [],
   "updateInternalDependencies": "patch",
   "stagedPublishing": false,
-  "privatePackages": {
-    "version": true,
-    "tag": true
-  }
+  "privatePackages": {}
 }
