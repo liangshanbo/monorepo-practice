@@ -2,7 +2,7 @@
   "name": "@enterprise/user-web",
   "version": "1.0.3",
   "private": true,
-   "scripts": {
+  "scripts": {
     "build": "node --check index.js"
   },
   "dependencies": {

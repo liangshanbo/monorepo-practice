@@ -135,12 +135,20 @@ function main() {
   for (const file of changedFiles) {
     const pkg = findPackageByFile(file, packages);
 
-    if (pkg) {
-      changedPackages.add(pkg.name);
-    } else {
-      // workspace 包之外的文件发生变化，保守地全量构建。
-      shouldBuildAll = true;
-    }
+    if (!pkg) {
+        // workspace 包之外的文件发生变化，保守地全量构建。
+        shouldBuildAll = true;
+        continue;
+        }
+
+        changedPackages.add(pkg.name);
+
+        // 包自身的 package.json 变化可能影响依赖图、入口和构建行为。
+        // 为保证正确性，直接全量构建。
+        if (file === `${pkg.dir}/package.json`) {
+        console.log(`检测到包配置变化：${file}`);
+        shouldBuildAll = true;
+        }
   }
 
   const dependents = createDependentsMap(packages);
