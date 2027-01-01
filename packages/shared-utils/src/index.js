@@ -23,3 +23,7 @@ export function formatPercent(value, locale = "zh-CN") {
     maximumFractionDigits: 2,
   }).format(value);
 }
+
+// CI affected-build verification
+
+// CI affected-build verification
