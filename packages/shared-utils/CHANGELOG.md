@@ -1,0 +1,19 @@
+# @enterprise/shared-utils
+
+## 1.3.0
+
+### Minor Changes
+
+- Test fixed version group behavior
+
+## 1.2.0
+
+### Minor Changes
+
+- Add formatPercent utility for percentage formatting
+
+## 1.1.0
+
+### Minor Changes
+
+- Add formatCurrency utility for multi-currency formatting
