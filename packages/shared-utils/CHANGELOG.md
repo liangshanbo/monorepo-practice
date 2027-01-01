@@ -1,5 +1,11 @@
 # @shanbo.liang/shared-utils
 
+## 1.4.2
+
+### Patch Changes
+
+- ca88efa: Prepare the first release using npm Trusted Publishing.
+
 ## 1.4.1
 
 ### Patch Changes
