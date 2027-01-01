@@ -1,24 +1,12 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "baseBranch": "main",
-  "access": "restricted",
+  "access": "public",
   "format": "auto",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "ignore": [
-    "@enterprise/admin-web",
-    "@enterprise/user-web"
-  ],
+  "ignore": [],
   "fixed": [],
   "linked": [],
-  "updateInternalDependencies": "patch",
-  "bumpVersionsWithWorkspaceProtocolOnly": true,
-  "updateInternalDependents": "out-of-range",
-  "snapshot": {
-    "useCalculatedVersion": true
-  },
-  "privatePackages": {
-    "version": true,
-    "tag": true
-  }
+  "updateInternalDependencies": "patch"
 }

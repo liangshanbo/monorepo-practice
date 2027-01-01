@@ -1,4 +1,4 @@
-# @enterprise/shared-utils
+# @shanbo.liang/shared-utils
 
 ## 1.4.1
 

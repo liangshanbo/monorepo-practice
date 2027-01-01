@@ -20,7 +20,7 @@ importers:
       '@enterprise/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types
-      '@enterprise/shared-utils':
+      '@shanbo.liang/shared-utils':
         specifier: workspace:*
         version: link:../../packages/shared-utils
       vue:
@@ -32,7 +32,7 @@ importers:
       '@enterprise/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types
-      '@enterprise/shared-utils':
+      '@shanbo.liang/shared-utils':
         specifier: workspace:*
         version: link:../../packages/shared-utils
       vue:
