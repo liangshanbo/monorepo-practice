@@ -17,6 +17,7 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# CI 只需要读取仓库内容。
 permissions:
   contents: read
 
@@ -26,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 获取完整 Git 历史，为后续增量 CI 做准备。
+      # 获取完整 Git 历史，为增量构建提供提交比较依据。
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
@@ -45,11 +46,52 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      # 严格按照 lockfile 安装依赖，不允许 CI 修改锁文件。
+      # 严格按照 lockfile 安装依赖。
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # 第一阶段先执行全量构建，建立可靠的正确性基线。
-      - name: Build all workspace packages
-        run: pnpm build
+      # 根据 GitHub 事件类型确定比较区间，并执行增量构建。
+      - name: Build affected workspace packages
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+          PUSH_HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
 
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            BASE_SHA="$PR_BASE_SHA"
+            HEAD_SHA="$PR_HEAD_SHA"
+          else
+            BASE_SHA="$PUSH_BEFORE_SHA"
+            HEAD_SHA="$PUSH_HEAD_SHA"
+          fi
+
+          echo "GitHub event: $EVENT_NAME"
+          echo "Base commit: $BASE_SHA"
+          echo "Head commit: $HEAD_SHA"
+
+          # 首次推送或比较基线无效时，执行全量构建。
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            echo "No valid base commit found. Running full build."
+            pnpm build
+            exit 0
+          fi
+
+          # 确认比较所需的 Git 提交都存在。
+          if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            echo "Base commit unavailable. Running full build."
+            pnpm build
+            exit 0
+          fi
+
+          if ! git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+            echo "Head commit unavailable. Running full build."
+            pnpm build
+            exit 0
+          fi
+
+          # 执行基于 workspace 依赖关系的增量构建。
+          BASE_SHA="$BASE_SHA" HEAD_SHA="$HEAD_SHA" pnpm build:affected

@@ -6,7 +6,8 @@
   "scripts": {
     "build": "pnpm -r --if-present run build",
     "build:changed": "node scripts/build-changed.mjs",
-    "build:cache": "node scripts/build-cache.mjs"
+    "build:cache": "node scripts/build-cache.mjs",
+    "build:affected": "node scripts/build-affected.mjs"
   },
   "engines": {
     "node": ">=20"
