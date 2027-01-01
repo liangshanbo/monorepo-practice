@@ -1,13 +1,9 @@
 {
   "name": "@enterprise/user-web",
-  "version": "1.0.3",
+  "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "build": "node ../../scripts/build-package.mjs"
-  },
   "dependencies": {
-    "@enterprise/shared-types": "workspace:*",
     "@enterprise/shared-utils": "workspace:*",
-    "vue": "3.5.0"
+    "@enterprise/shared-types": "workspace:*"
   }
 }
