@@ -1,8 +1,16 @@
 {
-  "name": "@enterprise/shared-utils",
-  "version": "1.0.0",
+  "name": "@shanbo.liang/shared-utils",
+  "version": "1.4.1",
   "type": "module",
+  "main": "./dist/index.js",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs"
   }
 }

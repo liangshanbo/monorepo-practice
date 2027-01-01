@@ -3,7 +3,19 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "build:changed": "node scripts/build-changed.mjs",
+    "build:cache": "node scripts/build-cache.mjs",
+    "build:affected": "node scripts/build-affected.mjs",
+    "version-packages": "pnpm changeset version && pnpm install --no-frozen-lockfile",
+    "release": "pnpm build && pnpm changeset publish"
+  },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "prettier": "^3.10.3"
   }
 }
