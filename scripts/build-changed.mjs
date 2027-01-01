@@ -33,9 +33,7 @@ function getWorkspacePackages() {
 
       if (!fs.existsSync(packageJsonPath)) continue;
 
-      const manifest = JSON.parse(
-        fs.readFileSync(packageJsonPath, "utf8"),
-      );
+      const manifest = JSON.parse(fs.readFileSync(packageJsonPath, "utf8"));
 
       packages.push({
         name: manifest.name,
@@ -52,11 +50,7 @@ function getWorkspacePackages() {
 function getChangedFiles() {
   const trackedChanges = git("diff", "--name-only", "HEAD");
 
-  const untrackedFiles = git(
-    "ls-files",
-    "--others",
-    "--exclude-standard",
-  );
+  const untrackedFiles = git("ls-files", "--others", "--exclude-standard");
 
   return [...new Set([...trackedChanges, ...untrackedFiles])];
 }
@@ -64,9 +58,7 @@ function getChangedFiles() {
 // 判断文件属于哪个 workspace 包。
 function findPackageByFile(file, packages) {
   return packages.find(
-    (pkg) =>
-      file === pkg.dir ||
-      file.startsWith(`${pkg.dir}/`),
+    (pkg) => file === pkg.dir || file.startsWith(`${pkg.dir}/`),
   );
 }
 
@@ -136,19 +128,19 @@ function main() {
     const pkg = findPackageByFile(file, packages);
 
     if (!pkg) {
-        // workspace 包之外的文件发生变化，保守地全量构建。
-        shouldBuildAll = true;
-        continue;
-        }
+      // workspace 包之外的文件发生变化，保守地全量构建。
+      shouldBuildAll = true;
+      continue;
+    }
 
-        changedPackages.add(pkg.name);
+    changedPackages.add(pkg.name);
 
-        // 包自身的 package.json 变化可能影响依赖图、入口和构建行为。
-        // 为保证正确性，直接全量构建。
-        if (file === `${pkg.dir}/package.json`) {
-        console.log(`检测到包配置变化：${file}`);
-        shouldBuildAll = true;
-        }
+    // 包自身的 package.json 变化可能影响依赖图、入口和构建行为。
+    // 为保证正确性，直接全量构建。
+    if (file === `${pkg.dir}/package.json`) {
+      console.log(`检测到包配置变化：${file}`);
+      shouldBuildAll = true;
+    }
   }
 
   const dependents = createDependentsMap(packages);
@@ -168,10 +160,7 @@ function main() {
   }
 
   // 将选中的包交给 pnpm，pnpm 负责拓扑排序和任务执行。
-  const filters = [...affected].flatMap((name) => [
-    "--filter",
-    name,
-  ]);
+  const filters = [...affected].flatMap((name) => ["--filter", name]);
 
   const result = spawnSync(
     "pnpm",

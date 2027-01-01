@@ -5,7 +5,8 @@
   "packageManager": "pnpm@9.15.4",
   "scripts": {
     "build": "pnpm -r --if-present run build",
-    "build:changed": "node scripts/build-changed.mjs"
+    "build:changed": "node scripts/build-changed.mjs",
+    "build:cache": "node scripts/build-cache.mjs"
   },
   "engines": {
     "node": ">=20"

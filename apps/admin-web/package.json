@@ -3,7 +3,7 @@
   "version": "1.0.3",
   "private": true,
   "scripts": {
-    "build": "node --check index.js"
+    "build": "node ../../scripts/build-package.mjs"
   },
   "dependencies": {
     "@enterprise/shared-types": "workspace:*",

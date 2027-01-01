@@ -9,11 +9,7 @@ export function formatDate(date) {
 }
 
 // 通用货币格式化，支持不同货币和地区
-export function formatCurrency(
-  amount,
-  currency = "CNY",
-  locale = "zh-CN",
-) {
+export function formatCurrency(amount, currency = "CNY", locale = "zh-CN") {
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
