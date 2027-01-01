@@ -1,5 +1,11 @@
 # @enterprise/shared-utils
 
+## 1.4.1
+
+### Patch Changes
+
+- 修复共享工具包并完善独立版本发布流程
+
 ## 1.4.0
 
 ### Minor Changes

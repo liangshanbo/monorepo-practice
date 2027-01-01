@@ -5,10 +5,20 @@
   "format": "auto",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "ignore": [],
+  "ignore": [
+    "@enterprise/admin-web",
+    "@enterprise/user-web"
+  ],
   "fixed": [],
   "linked": [],
   "updateInternalDependencies": "patch",
-  "stagedPublishing": false,
-  "privatePackages": {}
+  "bumpVersionsWithWorkspaceProtocolOnly": true,
+  "updateInternalDependents": "out-of-range",
+  "snapshot": {
+    "useCalculatedVersion": true
+  },
+  "privatePackages": {
+    "version": true,
+    "tag": true
+  }
 }
