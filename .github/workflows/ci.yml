@@ -12,12 +12,10 @@ on:
       - main
       - "chapter/**"
 
-# 同一个 PR 的新提交到来时，取消旧的运行。
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-# CI 只需要读取仓库内容。
 permissions:
   contents: read
 
@@ -27,30 +25,23 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 获取完整 Git 历史，为增量构建提供提交比较依据。
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      # 安装项目指定的 pnpm。
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10.34.11
 
-      # 安装 Node.js，并启用 pnpm store 缓存。
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
 
-      # 严格按照 lockfile 安装依赖。
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # 根据 GitHub 事件类型确定比较区间，并执行增量构建。
       - name: Build affected workspace packages
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -73,14 +64,12 @@ jobs:
           echo "Base commit: $BASE_SHA"
           echo "Head commit: $HEAD_SHA"
 
-          # 首次推送或比较基线无效时，执行全量构建。
           if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
             echo "No valid base commit found. Running full build."
             pnpm build
             exit 0
           fi
 
-          # 确认比较所需的 Git 提交都存在。
           if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
             echo "Base commit unavailable. Running full build."
             pnpm build
@@ -93,5 +82,4 @@ jobs:
             exit 0
           fi
 
-          # 执行基于 workspace 依赖关系的增量构建。
           BASE_SHA="$BASE_SHA" HEAD_SHA="$HEAD_SHA" pnpm build:affected
