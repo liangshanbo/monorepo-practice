@@ -3,16 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@9.15.4",
-  "scripts": {
-    "build": "pnpm -r --if-present run build",
-    "build:changed": "node scripts/build-changed.mjs",
-    "build:cache": "node scripts/build-cache.mjs"
-  },
   "engines": {
     "node": ">=20"
-  },
-  "devDependencies": {
-    "@changesets/cli": "^3.2.0",
-    "prettier": "^3.10.3"
   }
 }
