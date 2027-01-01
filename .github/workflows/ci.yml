@@ -1,0 +1,55 @@
+
+name: Monorepo CI
+
+on:
+  push:
+    branches:
+      - main
+      - "chapter/**"
+
+  pull_request:
+    branches:
+      - main
+      - "chapter/**"
+
+# 同一个 PR 的新提交到来时，取消旧的运行。
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Install and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      # 获取完整 Git 历史，为后续增量 CI 做准备。
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # 安装项目指定的 pnpm。
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      # 安装 Node.js，并启用 pnpm store 缓存。
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # 严格按照 lockfile 安装依赖，不允许 CI 修改锁文件。
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # 第一阶段先执行全量构建，建立可靠的正确性基线。
+      - name: Build all workspace packages
+        run: pnpm build
+
