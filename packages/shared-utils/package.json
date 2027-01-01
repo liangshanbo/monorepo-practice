@@ -1,3 +1,4 @@
+
 {
   "name": "@shanbo.liang/shared-utils",
   "version": "1.4.1",
@@ -10,6 +11,10 @@
     "dist",
     "CHANGELOG.md"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liangshanbo/monorepo-practice.git"
+  },
   "scripts": {
     "build": "node ../../scripts/build-package.mjs"
   }
